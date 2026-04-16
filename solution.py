@@ -23,15 +23,14 @@ class Solution(object):
         :type t: str
         :rtype: str
         """
-        res = t[len(t) - 1]
-        i, j = 0, 0
-        while i < len(t) and j < len(s):
-            if t[i] == s[j]:
-                i += 1
-                j = 0
-            elif i == len(t) - 1:
-                res = t[i]
-                break
-            else:
-                j += 1
-        return res 
+        s = list(s)
+        for i in range(len(t)):
+            find = False
+            for j in range(len(s)):
+                if t[i] == s[j]:
+                    s.pop(j)
+                    find = True
+                    break
+            if not find:
+                return t[i]
+        
